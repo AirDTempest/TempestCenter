@@ -1,0 +1,136 @@
+:root{
+  /* black + red */
+  --bg: #070708;
+  --panel: #0f0f12;
+  --panel2: #15151b;
+  --text: #f3f4f6;
+  --muted: rgba(243,244,246,.72);
+  --border: rgba(243,244,246,.14);
+  --accent: #e50914;
+}
+
+*{ box-sizing: border-box; }
+
+body{
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.55 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+header, main, footer{
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 18px;
+}
+
+header{ padding-top: 30px; padding-bottom: 10px; }
+
+h1{
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: .2px;
+}
+
+.sub{
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+a{ color: inherit; }
+
+a:focus-visible{
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* grid */
+.grid{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 860px){
+  .grid{ grid-template-columns: 1fr; }
+}
+
+/* cards (link as card) */
+main a{
+  height: 100%;                 /* ważne: pozwala zrobić "Open" na dole i równe wysokości w wierszu */
+  display: grid;
+  gap: 8px;
+  padding: 14px 14px 12px;
+  text-decoration: none;
+
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+
+  transition: background-color .12s ease, border-color .12s ease, transform .08s ease;
+}
+
+main a:hover{
+  background: var(--panel2);
+  border-color: rgba(229,9,20,.60);
+  transform: translateY(-1px);
+}
+
+main a h2{
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+main a p{
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* tags row */
+.tags{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.tags b{
+  display: inline-block;
+  font-weight: 650;
+  font-size: 12px;
+  letter-spacing: .1px;
+  padding: 4px 10px;
+  border-radius: 999px;
+
+  background: rgba(255,255,255,.06);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+/* status colors (first tag in .tags) */
+main a[data-status="completed"] .tags b:first-child{
+  color: #b7ffcf;
+  border-color: rgba(183,255,207,.35);
+  background: rgba(183,255,207,.10);
+}
+
+main a[data-status="in-work"] .tags b:first-child{
+  color: #ffe08a;
+  border-color: rgba(255,224,138,.45);
+  background: rgba(255,224,138,.12);
+}
+main a[data-status="dropped"] .tags b:first-child{
+  color: #da0d0d;
+  border-color: rgba(255,224,138,.45);
+  background: rgba(255,224,138,.12);
+}
+
+
+/* Open at the bottom */
+main a span{
+  margin-top: auto;             /* robi wolne miejsce między tagami a Open */
+  font-size: 13px;
+  color: var(--accent);
+}
